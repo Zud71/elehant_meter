@@ -100,7 +100,7 @@ class ElehantData:
     mtype: int = None
     model: int = None
     name_model: str = None
-    frimware: str = None
+    firmware: str = None
     packetVer: int = None
 
     macdata: MacData = None
@@ -119,7 +119,12 @@ class ElehantData:
             if self.macdata.signValid:
                 self.macdata.signValid = False
 
-                raw_bytes = ad_data.manufacturer_data[MANUFACTURER_ID]
+                raw_bytes = ad_data.manufacturer_data.get(MANUFACTURER_ID)
+                if raw_bytes is None or len(raw_bytes) < 17:
+                    _LOGGER.debug("raw_bytes недостаточно данных или отсутствуют, MAC: %s", mac)
+                    self.macdata.signValid = False
+                    return
+
                 packetVer = int.from_bytes(raw_bytes[3:4], byteorder="little")
                 
                 _LOGGER.debug("Версия пакета: %s", packetVer)
@@ -144,7 +149,12 @@ class ElehantData:
                         v_battery = min(v_battery, 100)
 
                         key_name = str(v_mtype) + "-" + str(v_model)
-                        v_name_model = METER[key_name]
+                        v_name_model = METER.get(key_name)
+                        if v_name_model is None:
+                            _LOGGER.debug("Неизвестная модель счетчика: %s, MAC: %s", key_name, mac)
+                            self.macdata.signValid = False
+                            return
+
 
                         self.name = "Счетчик "
                         if v_mtype == MeterType.GAS:
@@ -174,7 +184,7 @@ class ElehantData:
                         self.battery = v_battery
                         self.mtype = v_mtype
                         self.model = v_model
-                        self.frimware = v_fw/10
+                        self.firmware = v_fw/10
                         self.rssi = ad_data.rssi
 
                         self.timestamp = dTime.datetime.now(dTime.UTC)
@@ -194,7 +204,7 @@ class ElehantData:
 
                         _LOGGER.debug("Тип мас: %s", self.mtype)
                         _LOGGER.debug("Модель мас: %s", self.model)
-                        _LOGGER.debug("Версия прошивки: %s", self.frimware)
+                        _LOGGER.debug("Версия прошивки: %s", self.firmware)
 
                 else:
                     self.macdata.signValid = False
@@ -211,6 +221,10 @@ def parse_mac(in_mac) -> MacData:
     mac = str(in_mac)
 
     _LOGGER.debug("parse_mac: %s", mac)
+
+    if len(mac) < 8:
+        _LOGGER.debug("parse_mac - MAC слишком короткий: %s", mac)
+        return result
 
     if mac[0:2] == "b0":
         result.mtype = int(mac[6:8], 16)

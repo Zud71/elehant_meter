@@ -31,7 +31,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     
     address = entry.unique_id
-    assert address is not None
+    if address is None:
+        _LOGGER.error("Отсутствует unique_id для entry: %s", entry.entry_id)
+        return False
+
     coordinator = hass.data.setdefault(DOMAIN, {})[
         entry.entry_id
     ] = PassiveBluetoothProcessorCoordinator(

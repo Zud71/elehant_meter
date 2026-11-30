@@ -36,7 +36,10 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle the Bluetooth discovery step."""
 
         _LOGGER.debug("Обнаружено устройство BT: %s", discovery_info)
-        _LOGGER.debug("Данные в HEX: %s", discovery_info.manufacturer_data[MANUFACTURER_ID].hex().upper())
+        manufacturer_data = discovery_info.manufacturer_data.get(MANUFACTURER_ID)
+        if manufacturer_data is not None:
+            _LOGGER.debug("Данные в HEX: %s", manufacturer_data.hex().upper())
+
 
         adv = ElehantData(discovery_info.device, discovery_info.advertisement)
 
