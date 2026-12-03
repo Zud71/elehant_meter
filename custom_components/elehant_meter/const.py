@@ -1,41 +1,54 @@
-"""Constants for the Elehant integration."""
+"""Constants and advertisement parsing for the Elehant integration."""
 
-from dataclasses import dataclass, field
+from __future__ import annotations
+
+from dataclasses import InitVar, dataclass, field
+from datetime import datetime
 from enum import IntEnum
-from typing import List, NamedTuple
-
-from bleak.backends.device import BLEDevice
-import datetime as dTime
 import logging
+from typing import TYPE_CHECKING
 
-import json
+from homeassistant.util import dt as dt_util
+
+if TYPE_CHECKING:
+    from bleak.backends.device import BLEDevice
+    from bleak.backends.scanner import AdvertisementData
 
 DOMAIN = "elehant"
 _LOGGER = logging.getLogger(__name__)
 
-# Manufacurer id
+# Manufacturer id (0xFFFF)
 MANUFACTURER_ID = 65535
+
+# Минимальная длина полезной нагрузки производителя для пакета версии 1
+MIN_RAW_DATA_LENGTH = 17
+SUPPORTED_PACKET_VERSION = 1
 
 
 class MeterType(IntEnum):
+    """Тип прибора учета."""
+
     GAS = 1
     WATER = 2
     ELECTRIC = 3
     HEAT = 4
 
 
-MeterModel = {
-	MeterType.GAS: [
-            1, 2, 3, 4, 5, 16, 17, 18, 19, 20,
-            32, 33, 34, 35, 36, 48, 49, 50, 51, 52,
-            64, 65, 66, 67, 68, 80, 81, 82, 83, 84
-        ],
-	MeterType.WATER: [1, 2, 3, 4, 5, 6],
-	MeterType.ELECTRIC: [],
-	MeterType.HEAT: []
+# Известные модели по типам счетчиков (кодируются в MAC-адресе).
+# Модели 3-1 (СЭБ) и 4-1 (СТБ-10) взяты из ПО производителя и присутствуют
+# в METER; на реальных устройствах не проверялись.
+MeterModel: dict[int, list[int]] = {
+    MeterType.GAS: [
+        1, 2, 3, 4, 5, 16, 17, 18, 19, 20,
+        32, 33, 34, 35, 36, 48, 49, 50, 51, 52,
+        64, 65, 66, 67, 68, 80, 81, 82, 83, 84,
+    ],
+    MeterType.WATER: [1, 2, 3, 4, 5, 6],
+    MeterType.ELECTRIC: [1],
+    MeterType.HEAT: [1],
 }
 
-METER = {
+METER: dict[str, str] = {
     "1-1": "СГБ-1.8",
     "1-2": "СГБ-3.2",
     "1-3": "СГБ-4.0",
@@ -73,172 +86,203 @@ METER = {
     "2-5": "СВТ-20",
     "2-6": "СВТ-20",
     "3-1": "СЭБ",
-    "4-1": "СТБ-10"
+    "4-1": "СТБ-10",
 }
 
 
-@dataclass
+@dataclass(slots=True)
 class MacData:
-    mtype: int = None
-    model: int = None
-    signValid: bool = False
+    """Тип и модель счетчика, декодированные из MAC-адреса."""
+
+    mtype: int | None = None
+    model: int | None = None
+    sign_valid: bool = False
+
+
+def parse_mac(in_mac: str | None) -> MacData:
+    """Разбор MAC вида B0:<model>:<type>:... (порядок октетов как в протоколе).
+
+    Допускает верхний/нижний регистр, разделители ':' и '-', а также
+    запись без разделителей.
+    """
+    result = MacData()
+    if not in_mac:
+        _LOGGER.debug("parse_mac: MAC не передан")
+        return result
+
+    mac = str(in_mac).strip().lower().replace("-", ":")
+    hexpart = mac.replace(":", "")
+    _LOGGER.debug("parse_mac: %s", mac)
+
+    if len(hexpart) < 6:
+        _LOGGER.debug("parse_mac - MAC слишком короткий: %s", mac)
+        return result
+
+    prefix = hexpart[:2]
+    if prefix == "b0":
+        try:
+            result.model = int(hexpart[2:4], 16)
+            result.mtype = int(hexpart[4:6], 16)
+        except ValueError:
+            _LOGGER.debug("parse_mac - не удалось разобрать тип/модель из MAC: %s", mac)
+            return result
+
+        try:
+            mtype = MeterType(result.mtype)
+        except ValueError:
+            _LOGGER.debug(
+                "parse_mac - неизвестный тип счетчика: %s, MAC: %s", result.mtype, mac
+            )
+        else:
+            if result.model in MeterModel.get(mtype, []):
+                result.sign_valid = True
+            else:
+                _LOGGER.debug(
+                    "parse_mac - неизвестные тип/модель в MAC: тип=%s, модель=%s, MAC: %s",
+                    result.mtype,
+                    result.model,
+                    mac,
+                )
+    elif prefix == "b1":
+        _LOGGER.debug(
+            "parse_mac Устройство Елехант (B1). Данные не расшифрованны, игнорирование, результат: %s",
+            prefix,
+        )
+    else:
+        _LOGGER.debug(
+            "parse_mac Устройство не Елехант только (B0 или В1) , результат: %s", prefix
+        )
+
+    _LOGGER.debug("parse_mac signValid: %s", result.sign_valid)
+    return result
 
 
 @dataclass
 class ElehantData:
+    """Разобранный рекламный пакет счетчика Элехант."""
 
-    device: BLEDevice = None
-    name: str = None
+    device: BLEDevice | None = None
+    # InitVar передается в __post_init__ и не хранится как поле датакласса
+    ad_data: InitVar[AdvertisementData | None] = None
 
-    meter_reading: str = None
-    temperature: str = None
-    rssi: str = None
-    battery: int = None
-    timestamp: dTime.datetime = None
+    name: str | None = None
+    meter_reading: float | None = None
+    temperature: float | None = None
+    rssi: int | None = None
+    battery: int | None = None
+    timestamp: datetime | None = None
 
-    id_meter: str = None
-    mtype: int = None
-    model: int = None
-    name_model: str = None
-    firmware: str = None
-    packetVer: int = None
+    id_meter: str | None = None
+    mtype: int | None = None
+    model: int | None = None
+    name_model: str | None = None
+    firmware: str | None = None
+    packet_version: int | None = None
 
-    macdata: MacData = None
+    macdata: MacData = field(default_factory=MacData)
 
-    def __init__(self, device=None, ad_data=None):
+    def __post_init__(self, ad_data: AdvertisementData | None) -> None:
+        """Разобрать рекламный пакет устройства."""
         _LOGGER.debug("ElehantData init")
-        if device and ad_data:
-            self.device = device
-            mac = device.address.lower()
-            
 
-            has_manufacurer_data = MANUFACTURER_ID in ad_data.manufacturer_data
+        if self.device is None or ad_data is None:
+            _LOGGER.debug("ElehantData init - не пройдена, device или ad_data пустые")
+            return
 
-            self.macdata = parse_mac(mac)
+        mac = self.device.address.lower()
+        self.macdata = parse_mac(mac)
+        if not self.macdata.sign_valid:
+            return
 
-            if self.macdata.signValid:
-                self.macdata.signValid = False
+        # Данные считаются недостоверными, пока пакет не разобран полностью
+        self.macdata.sign_valid = False
 
-                raw_bytes = ad_data.manufacturer_data.get(MANUFACTURER_ID)
-                if raw_bytes is None or len(raw_bytes) < 17:
-                    _LOGGER.debug("raw_bytes недостаточно данных или отсутствуют, MAC: %s", mac)
-                    self.macdata.signValid = False
-                    return
+        raw_bytes = (ad_data.manufacturer_data or {}).get(MANUFACTURER_ID)
+        if raw_bytes is None or len(raw_bytes) < MIN_RAW_DATA_LENGTH:
+            _LOGGER.debug("raw_bytes недостаточно данных или отсутствуют, MAC: %s", mac)
+            return
 
-                packetVer = int.from_bytes(raw_bytes[3:4], byteorder="little")
-                
-                _LOGGER.debug("Версия пакета: %s", packetVer)
+        _LOGGER.debug(
+            "Данные производителя (HEX): %s, MAC: %s", raw_bytes.hex(" ").upper(), mac
+        )
 
-                if has_manufacurer_data and packetVer == 1:
-                    v_num = int.from_bytes(raw_bytes[6:9], byteorder='little')
-                    v_count = int.from_bytes(raw_bytes[9:13], byteorder='little')
-                    v_temp = int.from_bytes(raw_bytes[14:16], byteorder="little")
-                    v_battery = int.from_bytes(raw_bytes[13:14], byteorder="little")
-                    
-                    v_mtype = int.from_bytes(raw_bytes[4:5], byteorder="little")
-                    v_model = int.from_bytes(raw_bytes[5:6], byteorder="little")
-                    
-                    v_fw = int.from_bytes(raw_bytes[16:17], byteorder="little")
+        self.packet_version = raw_bytes[3]
+        _LOGGER.debug("Версия пакета: %s", self.packet_version)
 
-                    if v_mtype == self.macdata.mtype and v_model == self.macdata.model:
-                        
-                        name_model_post: str = ""
-
-                        v_count = v_count/10000
-                        v_temp = v_temp/100
-                        v_battery = min(v_battery, 100)
-
-                        key_name = str(v_mtype) + "-" + str(v_model)
-                        v_name_model = METER.get(key_name)
-                        if v_name_model is None:
-                            _LOGGER.debug("Неизвестная модель счетчика: %s, MAC: %s", key_name, mac)
-                            self.macdata.signValid = False
-                            return
-
-
-                        self.name = "Счетчик "
-                        if v_mtype == MeterType.GAS:
-                            self.name += "газа "
-                        if v_mtype == MeterType.WATER:
-                            self.name += "воды "
-                            if v_model == 4 or v_model == 6:
-                                self.name += "горячей "
-                                name_model_post= " ГОРЯЧАЯ"
-                            if v_model == 3 or v_model == 5:
-                                self.name += "холодной "
-                                name_model_post= " ХОЛОДНАЯ"
-
-                        if v_mtype == MeterType.ELECTRIC:
-                            self.name += "электричества "
-                        if v_mtype == MeterType.HEAT:
-                            self.name += "тепла "
-
-
-                        v_num = '{:07}'.format(v_num)
-                        self.name += v_name_model + ": " + v_num
-
-                        self.id_meter = v_num
-                        self.name_model = v_name_model+name_model_post
-                        self.meter_reading = str(v_count)
-                        self.temperature = str(v_temp)
-                        self.battery = v_battery
-                        self.mtype = v_mtype
-                        self.model = v_model
-                        self.firmware = v_fw/10
-                        self.rssi = ad_data.rssi
-
-                        self.timestamp = dTime.datetime.now(dTime.UTC)
-
-                        self.macdata.signValid = True
-
-
-                        _LOGGER.debug("Имя устройства: %s", self.name)
-                        _LOGGER.debug("MAC: %s", mac)
-                        _LOGGER.debug("ID: %s", self.id_meter)
-                        _LOGGER.debug("Модель: %s", self.name_model)
-                        _LOGGER.debug("Показания: %s", self.meter_reading)
-                        _LOGGER.debug("Температура: %s", self.temperature)
-                        _LOGGER.debug("Батарея: %s", self.battery)
-                        _LOGGER.debug("Сигнал: %s", self.rssi)
-                        _LOGGER.debug("Отметка времени: %s", self.timestamp)
-
-                        _LOGGER.debug("Тип мас: %s", self.mtype)
-                        _LOGGER.debug("Модель мас: %s", self.model)
-                        _LOGGER.debug("Версия прошивки: %s", self.firmware)
-
-                else:
-                    self.macdata.signValid = False
-                    _LOGGER.debug(
-                        "ElehantData init - не пройдена проверка по производителю или версии пакета MAC %s", mac)
-        else:
-            self.macdata.signValid = False
+        if self.packet_version != SUPPORTED_PACKET_VERSION:
             _LOGGER.debug(
-                "ElehantData init - не пройдена, device или ad_data пустые")
+                "ElehantData init - не пройдена проверка по производителю или версии пакета MAC %s",
+                mac,
+            )
+            return
 
-
-def parse_mac(in_mac) -> MacData:
-    result = MacData(None, None, False)
-    mac = str(in_mac)
-
-    _LOGGER.debug("parse_mac: %s", mac)
-
-    if len(mac) < 8:
-        _LOGGER.debug("parse_mac - MAC слишком короткий: %s", mac)
-        return result
-
-    if mac[0:2] == "b0":
-        result.mtype = int(mac[6:8], 16)
-        result.model = int(mac[3:5], 16)
-
-        if (result.mtype == MeterType.GAS and result.model in MeterModel[MeterType.GAS]) or (result.mtype == MeterType.WATER and result.model in MeterModel[MeterType.WATER]):
-            result.signValid = True
-    else:
-        if mac[0:2] == "b1":
+        v_mtype = raw_bytes[4]
+        v_model = raw_bytes[5]
+        if v_mtype != self.macdata.mtype or v_model != self.macdata.model:
             _LOGGER.debug(
-                "parse_mac Устройство Елехант (B1). Данные не расшифрованны, игнорирование, результат: %s", mac[0:2])
-        else:
-            _LOGGER.debug(
-                "parse_mac Устройство не Елехант только (B0 или В1) , результат: %s", mac[0:2])
+                "ElehantData init - тип/модель из пакета (%s/%s) не совпали с MAC (%s/%s), MAC: %s",
+                v_mtype,
+                v_model,
+                self.macdata.mtype,
+                self.macdata.model,
+                mac,
+            )
+            return
 
-    _LOGGER.debug("parse_mac signValid: %s", result.signValid)
-    return result
+        key_name = f"{v_mtype}-{v_model}"
+        v_name_model = METER.get(key_name)
+        if v_name_model is None:
+            _LOGGER.debug("Неизвестная модель счетчика: %s, MAC: %s", key_name, mac)
+            return
+
+        v_num = int.from_bytes(raw_bytes[6:9], byteorder="little")
+        v_count = int.from_bytes(raw_bytes[9:13], byteorder="little")
+        v_battery = min(raw_bytes[13], 100)
+        # Температура — знаковое int16 (делится на 100): уличные газовые
+        # счетчики зимой передают отрицательные значения
+        v_temp = int.from_bytes(raw_bytes[14:16], byteorder="little", signed=True)
+        v_fw = raw_bytes[16]
+
+        name_model_post = ""
+        name = "Счетчик "
+        if v_mtype == MeterType.GAS:
+            name += "газа "
+        elif v_mtype == MeterType.WATER:
+            name += "воды "
+            if v_model in (4, 6):
+                name += "горячей "
+                name_model_post = " ГОРЯЧАЯ"
+            elif v_model in (3, 5):
+                name += "холодной "
+                name_model_post = " ХОЛОДНАЯ"
+        elif v_mtype == MeterType.ELECTRIC:
+            name += "электричества "
+        elif v_mtype == MeterType.HEAT:
+            name += "тепла "
+
+        self.id_meter = f"{v_num:07d}"
+        self.name = f"{name}{v_name_model}: {self.id_meter}"
+        self.name_model = v_name_model + name_model_post
+        self.meter_reading = v_count / 10000
+        self.temperature = v_temp / 100
+        self.battery = v_battery
+        self.mtype = v_mtype
+        self.model = v_model
+        self.firmware = str(v_fw / 10)
+        self.rssi = ad_data.rssi
+        self.timestamp = dt_util.utcnow()
+
+        self.macdata.sign_valid = True
+
+        _LOGGER.debug("Имя устройства: %s", self.name)
+        _LOGGER.debug("MAC: %s", mac)
+        _LOGGER.debug("ID: %s", self.id_meter)
+        _LOGGER.debug("Модель: %s", self.name_model)
+        _LOGGER.debug("Показания: %s", self.meter_reading)
+        _LOGGER.debug("Температура: %s", self.temperature)
+        _LOGGER.debug("Батарея: %s", self.battery)
+        _LOGGER.debug("Сигнал: %s", self.rssi)
+        _LOGGER.debug("Отметка времени: %s", self.timestamp)
+        _LOGGER.debug("Тип мас: %s", self.mtype)
+        _LOGGER.debug("Модель мас: %s", self.model)
+        _LOGGER.debug("Версия прошивки: %s", self.firmware)

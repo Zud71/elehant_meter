@@ -1,17 +1,16 @@
 """Support for Elehant sensors."""
+
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import datetime
+import logging
+from typing import TYPE_CHECKING
 
-from .const import ElehantData
-from bleak.backends.device import BLEDevice
-
-from homeassistant import config_entries
 from homeassistant.components.bluetooth.passive_update_processor import (
     PassiveBluetoothDataProcessor,
     PassiveBluetoothDataUpdate,
     PassiveBluetoothEntityKey,
-    PassiveBluetoothProcessorCoordinator,
     PassiveBluetoothProcessorEntity,
 )
 from homeassistant.components.sensor import (
@@ -27,30 +26,28 @@ from homeassistant.const import (
     UnitOfEnergy,
     UnitOfTemperature,
     UnitOfVolume,
-    UnitOfPower
 )
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import DeviceInfo
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from . import ElehantConfigEntry
+from .const import ElehantData, MeterType, parse_mac
 
-from .const import DOMAIN
-from .const import MeterType
-from .const import MacData
-from .const import parse_mac
-
-import logging
+if TYPE_CHECKING:
+    from bleak.backends.device import BLEDevice
 
 _LOGGER = logging.getLogger(__name__)
 
 
-@dataclass
+@dataclass(frozen=True, kw_only=True)
 class ElehantSensorEntityDescription(SensorEntityDescription):
     """Class to describe an Elehant sensor entity."""
+
     name: str | None = None
 
 
-SENSOR_DESCRIPTIONS = {
+SENSOR_DESCRIPTIONS: dict[str, ElehantSensorEntityDescription] = {
     "temperature": ElehantSensorEntityDescription(
         key="temperature",
         name="Температура",
@@ -63,7 +60,7 @@ SENSOR_DESCRIPTIONS = {
         name="Показания",
         device_class=None,
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
-        state_class=SensorStateClass.TOTAL,
+        state_class=SensorStateClass.TOTAL_INCREASING,
     ),
     "battery": ElehantSensorEntityDescription(
         key="battery",
@@ -97,44 +94,52 @@ def _device_key_to_bluetooth_entity_desc(
     key: str,
     desc: ElehantSensorEntityDescription,
 ) -> ElehantSensorEntityDescription:
-    """Замена типа счетчика"""
+    """Подобрать device_class/единицы под тип счетчика.
 
+    Описание не мутируется: возвращается копия через dataclasses.replace,
+    чтобы разные типы счетчиков не влияли друг на друга.
+    """
     _LOGGER.debug("_device_key_to_bluetooth_entity_desc")
 
+    if key != "meter_reading":
+        return desc
+
     mac = device.address.lower()
-    result = desc
+    _LOGGER.debug("MAC: %s", mac)
+    _LOGGER.debug("KEY: %s", key)
 
-    # _LOGGER.debug("MAC: %s", mac)
-    # _LOGGER.debug("KEY: %s", key)
+    macdata = parse_mac(mac)
+    _LOGGER.debug("metertype: %s", macdata.mtype)
 
-    if key == "meter_reading":
-        _LOGGER.debug("MAC: %s", mac)
-        _LOGGER.debug("KEY: %s", key)
+    if not macdata.sign_valid:
+        _LOGGER.warning("Неизвестное устройство, MAC: %s", mac)
+        return desc
 
-        macdata = parse_mac(mac)
+    if macdata.mtype == MeterType.GAS:
+        _LOGGER.debug("Выбран тип: GAS")
+        return replace(desc, device_class=SensorDeviceClass.GAS)
 
-        _LOGGER.debug("metertype: %s", macdata.mtype)
+    if macdata.mtype == MeterType.WATER:
+        _LOGGER.debug("Выбран тип: WATER")
+        return replace(desc, device_class=SensorDeviceClass.WATER)
 
-        assert macdata.signValid is not None, "Неизвестное устройство"
+    if macdata.mtype == MeterType.ELECTRIC:
+        _LOGGER.debug("Выбран тип: ELECTRIC")
+        return replace(
+            desc,
+            device_class=SensorDeviceClass.ENERGY,
+            native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        )
 
-        if macdata.mtype == MeterType.GAS:
-            result.device_class = SensorDeviceClass.GAS
-            _LOGGER.debug("Выбран тип: GAS")
+    if macdata.mtype == MeterType.HEAT:
+        _LOGGER.debug("Выбран тип: HEAT")
+        return replace(
+            desc,
+            device_class=SensorDeviceClass.ENERGY,
+            native_unit_of_measurement=UnitOfEnergy.GIGA_CALORIE,
+        )
 
-        if macdata.mtype == MeterType.WATER:
-            _LOGGER.debug("Выбран тип: WATER")
-            result.device_class = SensorDeviceClass.WATER          
-            
-        if macdata.mtype == MeterType.ELECTRIC:  
-            result.device_class = SensorDeviceClass.ENERGY
-            result.native_unit_of_measurement = UnitOfPower.KILO_WATT_HOUR
-            _LOGGER.debug("Выбран тип: ELECTRIC")
-        if macdata.mtype == MeterType.HEAT:
-            result.device_class = SensorDeviceClass.ENERGY
-            result.native_unit_of_measurement = UnitOfEnergy.GIGA_CALORIES
-            _LOGGER.debug("Выбран тип: HEAT")
-
-    return result
+    return desc
 
 
 def _device_key_to_bluetooth_entity_key(
@@ -142,7 +147,6 @@ def _device_key_to_bluetooth_entity_key(
     key: str,
 ) -> PassiveBluetoothEntityKey:
     """Convert a device key to an entity key."""
-
     return PassiveBluetoothEntityKey(key, device.address)
 
 
@@ -150,14 +154,12 @@ def _sensor_device_info_to_hass(
     adv: ElehantData,
 ) -> DeviceInfo:
     """Convert a sensor device info to hass device info."""
-
     hass_device_info = DeviceInfo(
-        name = adv.name,
+        name=adv.name,
         serial_number=adv.id_meter,
-        model_id=adv.device.address,
-        model = adv.name_model,
+        model=adv.name_model,
         hw_version=adv.firmware,
-        manufacturer = "Элехант"
+        manufacturer="Элехант",
     )
 
     _LOGGER.debug("sensor_device_info_to_hass: %s", hass_device_info)
@@ -168,11 +170,19 @@ def sensor_update_to_bluetooth_data_update(
     adv: ElehantData,
 ) -> PassiveBluetoothDataUpdate:
     """Convert a sensor update to a Bluetooth data update."""
-   
+    if adv.device is None or not adv.macdata.sign_valid:
+        _LOGGER.debug(
+            "sensor_update_to_bluetooth_data_update: пакет не прошёл проверку, обновление пропущено (MAC: %s)",
+            adv.device.address if adv.device is not None else None,
+        )
+        return PassiveBluetoothDataUpdate()
+
     result = PassiveBluetoothDataUpdate(
         devices={adv.device.address: _sensor_device_info_to_hass(adv)},
         entity_descriptions={
-            _device_key_to_bluetooth_entity_key(adv.device, key): _device_key_to_bluetooth_entity_desc(adv.device, key, desc)
+            _device_key_to_bluetooth_entity_key(adv.device, key): (
+                _device_key_to_bluetooth_entity_desc(adv.device, key, desc)
+            )
             for key, desc in SENSOR_DESCRIPTIONS.items()
         },
         entity_data={
@@ -191,26 +201,32 @@ def sensor_update_to_bluetooth_data_update(
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: config_entries.ConfigEntry,
+    entry: ElehantConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the Elehant sensors."""
-
     _LOGGER.debug("async_setup_entry: %s", entry)
 
-    coordinator: PassiveBluetoothProcessorCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
 
-    processor = PassiveBluetoothDataProcessor(
-        sensor_update_to_bluetooth_data_update)
+    processor = PassiveBluetoothDataProcessor(sensor_update_to_bluetooth_data_update)
 
-    entry.async_on_unload(processor.async_add_entities_listener(
-        ElehantBluetoothSensorEntity, async_add_entities))
+    entry.async_on_unload(
+        processor.async_add_entities_listener(
+            ElehantBluetoothSensorEntity, async_add_entities
+        )
+    )
 
-    entry.async_on_unload(coordinator.async_register_processor(processor))
+    # entity_description_class включает восстановление данных после перезапуска HA
+    entry.async_on_unload(
+        coordinator.async_register_processor(processor, ElehantSensorEntityDescription)
+    )
 
 
 class ElehantBluetoothSensorEntity(
-    PassiveBluetoothProcessorEntity[PassiveBluetoothDataProcessor[float | int | None, ElehantData]],
+    PassiveBluetoothProcessorEntity[
+        PassiveBluetoothDataProcessor[float | int | datetime | None, ElehantData]
+    ],
     SensorEntity,
 ):
     """Representation of an Elehant sensor."""
@@ -218,45 +234,40 @@ class ElehantBluetoothSensorEntity(
     @property
     def available(self) -> bool:
         """Return whether the entity was available in the last update."""
-
         return (
             super().available
             and self.processor.entity_data.get(self.entity_key) is not None
         )
 
     @property
-    def native_value(self) -> int | float | None:
+    def native_value(self) -> float | int | datetime | None:
         """Return the native value."""
         return self.processor.entity_data.get(self.entity_key)
 
     @property
     def icon(self) -> str | None:
         """Return the icon to use in the frontend, if any."""
+        value = self.native_value
+        if value is None:
+            return super().icon
 
-        assert (value := self.native_value) is not None
-
-        if (key := self.entity_key.key) == "rssi":
+        key = self.entity_key.key
+        if key == "rssi":
             if value < -85:
-                value = 1
-
+                level = 1
             elif value < -60:
-                value = 2
-
+                level = 2
             else:
-                value = 3
-
-            return f"mdi:signal-cellular-{value}"
+                level = 3
+            return f"mdi:signal-cellular-{level}"
 
         if key == "battery":
             if value >= 90:
-                value = "high"
-
+                level = "high"
             elif value >= 60:
-                value = "medium"
-
+                level = "medium"
             else:
-                value = "low"
-
-            return f"mdi:battery-{value}"
+                level = "low"
+            return f"mdi:battery-{level}"
 
         return super().icon

@@ -3,17 +3,18 @@
   "name": "Elehant meter",
   "bluetooth": [
     {
-	  "connectable": false,
+      "connectable": false,
       "manufacturer_id": 65535
     }
   ],
+  "categories": ["energy.meters_monitoring"],
   "codeowners": ["@Zud71"],
   "config_flow": true,
-  "dependencies": ["bluetooth_adapters"],
+  "dependencies": ["bluetooth"],
   "documentation": "https://github.com/Zud71/elehant_meter",
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/Zud71/elehant_meter/issues",
-  "requirements": ["bleak"],
-  "version": "0.1.4"
+  "requirements": [],
+  "version": "0.2.0"
 }

@@ -1,0 +1,26 @@
+{
+  "title": "Elehant meters",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select meter",
+        "data": { "address": "Select meter:" }
+      },
+      "bluetooth_confirm": {
+        "title": "Confirm",
+        "description": "Confirm adding the device to the configuration."
+      }
+    },
+    "abort": {
+      "not_supported": "Device is not supported.",
+      "already_in_progress": "Configuration flow is already in progress.",
+      "already_configured": "Device is already configured.",
+      "no_devices_found": "No devices found for configuration."
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "The config entry has no Bluetooth address (unique_id). Remove the entry and add the meter again."
+    }
+  }
+}
