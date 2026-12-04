@@ -1,0 +1,44 @@
+{
+  "title": "Elehant есептегіштері",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Есептегішті таңдау",
+        "data": { "address": "Есептегішті таңдаңыз:" }
+      },
+      "bluetooth_confirm": {
+        "title": "Растау",
+        "description": "Құрылғының конфигурация жазбасын жасауды растаңыз."
+      }
+    },
+    "abort": {
+      "not_supported": "Құрылғыға қолдау көрсетілмейді.",
+      "already_in_progress": "Конфигурация шебері әлдеқашан орындалуда.",
+      "already_configured": "Құрылғы әлдеқашан конфигурацияланған.",
+      "no_devices_found": "Конфигурациялау үшін құрылғылар табылмады."
+    }
+  },
+  "device": {
+    "meter":            { "name": "Есептегіш {model}: {serial}" },
+    "gas_meter":        { "name": "Газ есептегіші {model}: {serial}" },
+    "water_meter":      { "name": "Су есептегіші {model}: {serial}" },
+    "water_meter_hot":  { "name": "Ыстық су есептегіші {model}: {serial}" },
+    "water_meter_cold": { "name": "Суық су есептегіші {model}: {serial}" },
+    "electric_meter":   { "name": "Электр энергиясы есептегіші {model}: {serial}" },
+    "heat_meter":       { "name": "Жылу энергиясы есептегіші {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Температура" },
+      "meter_reading": { "name": "Көрсеткіш" },
+      "battery":       { "name": "Батарея" },
+      "rssi":          { "name": "Сигнал" },
+      "timestamp":     { "name": "Жаңартылды" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "Конфигурация жазбасында Bluetooth мекенжайы (unique_id) жоқ. Жазбаны жойып, есептегішті қайта қосыңыз."
+    }
+  }
+}

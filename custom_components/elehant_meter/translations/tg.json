@@ -1,0 +1,44 @@
+{
+  "title": "Ҳисобкунакҳои Elehant",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ҳисобкунакро интихоб кунед",
+        "data": { "address": "Ҳисобкунакро интихоб кунед:" }
+      },
+      "bluetooth_confirm": {
+        "title": "Тасдиқ",
+        "description": "Эҷоди сабти танзимоти дастгоҳро тасдиқ кунед."
+      }
+    },
+    "abort": {
+      "not_supported": "Дастгоҳ дастгирӣ намешавад.",
+      "already_in_progress": "Устоди танзим аллакай иҷро шуда истодааст.",
+      "already_configured": "Дастгоҳ аллакай танзим шудааст.",
+      "no_devices_found": "Барои танзим дастгоҳҳо ёфт нашуданд."
+    }
+  },
+  "device": {
+    "meter":            { "name": "Ҳисобкунак {model}: {serial}" },
+    "gas_meter":        { "name": "Ҳисобкунаки газ {model}: {serial}" },
+    "water_meter":      { "name": "Ҳисобкунаки об {model}: {serial}" },
+    "water_meter_hot":  { "name": "Ҳисобкунаки оби гарм {model}: {serial}" },
+    "water_meter_cold": { "name": "Ҳисобкунаки оби хунук {model}: {serial}" },
+    "electric_meter":   { "name": "Ҳисобкунаки нерӯи барқ {model}: {serial}" },
+    "heat_meter":       { "name": "Ҳисобкунаки нерӯи гармо {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Ҳарорат" },
+      "meter_reading": { "name": "Нишондиҳанда" },
+      "battery":       { "name": "Батарея" },
+      "rssi":          { "name": "Сигнал" },
+      "timestamp":     { "name": "Навсозӣ шуд" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "Дар сабти танзимот суроғаи Bluetooth (unique_id) нест. Сабтро нест карда, ҳисобкунакро аз нав илова кунед."
+    }
+  }
+}

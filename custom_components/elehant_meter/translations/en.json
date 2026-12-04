@@ -1,0 +1,44 @@
+{
+  "title": "Elehant meters",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select meter",
+        "data": { "address": "Select meter:" }
+      },
+      "bluetooth_confirm": {
+        "title": "Confirm",
+        "description": "Confirm adding the device to the configuration."
+      }
+    },
+    "abort": {
+      "not_supported": "Device is not supported.",
+      "already_in_progress": "Configuration flow is already in progress.",
+      "already_configured": "Device is already configured.",
+      "no_devices_found": "No devices found for configuration."
+    }
+  },
+  "device": {
+    "meter":            { "name": "Meter {model}: {serial}" },
+    "gas_meter":        { "name": "Gas meter {model}: {serial}" },
+    "water_meter":      { "name": "Water meter {model}: {serial}" },
+    "water_meter_hot":  { "name": "Hot water meter {model}: {serial}" },
+    "water_meter_cold": { "name": "Cold water meter {model}: {serial}" },
+    "electric_meter":   { "name": "Electricity meter {model}: {serial}" },
+    "heat_meter":       { "name": "Heat meter {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Temperature" },
+      "meter_reading": { "name": "Reading" },
+      "battery":       { "name": "Battery" },
+      "rssi":          { "name": "Signal" },
+      "timestamp":     { "name": "Updated" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "The config entry has no Bluetooth address (unique_id). Remove the entry and add the meter again."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Elehant hisoblagichlari",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hisoblagichni tanlang",
+        "data": { "address": "Hisoblagichni tanlang:" }
+      },
+      "bluetooth_confirm": {
+        "title": "Tasdiqlash",
+        "description": "Qurilmaning konfiguratsiya yozuvini yaratishni tasdiqlang."
+      }
+    },
+    "abort": {
+      "not_supported": "Qurilma qo'llab-quvvatlanmaydi.",
+      "already_in_progress": "Sozlash ustasi allaqachon bajarilmoqda.",
+      "already_configured": "Qurilma allaqachon sozlangan.",
+      "no_devices_found": "Sozlash uchun qurilmalar topilmadi."
+    }
+  },
+  "device": {
+    "meter":            { "name": "Hisoblagich {model}: {serial}" },
+    "gas_meter":        { "name": "Gaz hisoblagichi {model}: {serial}" },
+    "water_meter":      { "name": "Suv hisoblagichi {model}: {serial}" },
+    "water_meter_hot":  { "name": "Issiq suv hisoblagichi {model}: {serial}" },
+    "water_meter_cold": { "name": "Sovuq suv hisoblagichi {model}: {serial}" },
+    "electric_meter":   { "name": "Elektr energiyasi hisoblagichi {model}: {serial}" },
+    "heat_meter":       { "name": "Issiqlik energiyasi hisoblagichi {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Harorat" },
+      "meter_reading": { "name": "Ko'rsatkich" },
+      "battery":       { "name": "Batareya" },
+      "rssi":          { "name": "Signal" },
+      "timestamp":     { "name": "Yangilangan" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "Konfiguratsiya yozuvida Bluetooth manzili (unique_id) yo'q. Yozuvni o'chirib, hisoblagichni qayta qo'shing."
+    }
+  }
+}

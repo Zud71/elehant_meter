@@ -1,0 +1,44 @@
+{
+  "title": "Էլեհանտ հաշվիչներ",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ընտրեք հաշվիչը",
+        "data": { "address": "Ընտրեք հաշվիչը՝" }
+      },
+      "bluetooth_confirm": {
+        "title": "Հաստատում",
+        "description": "Հաստատեք սարքի ավելացումը կարգավորման մեջ։"
+      }
+    },
+    "abort": {
+      "not_supported": "Սարքը չի աջակցվում։",
+      "already_in_progress": "Կարգավորման գործընթացն արդեն ընթացքի մեջ է։",
+      "already_configured": "Սարքն արդեն կարգավորված է։",
+      "no_devices_found": "Կարգավորման համար սարքեր չեն գտնվել։"
+    }
+  },
+  "device": {
+    "meter":            { "name": "Հաշվիչ {model}: {serial}" },
+    "gas_meter":        { "name": "Գազի հաշվիչ {model}: {serial}" },
+    "water_meter":      { "name": "Ջրի հաշվիչ {model}: {serial}" },
+    "water_meter_hot":  { "name": "Տաք ջրի հաշվիչ {model}: {serial}" },
+    "water_meter_cold": { "name": "Սառը ջրի հաշվիչ {model}: {serial}" },
+    "electric_meter":   { "name": "Էլեկտրաէներգիայի հաշվիչ {model}: {serial}" },
+    "heat_meter":       { "name": "Ջերմաէներգիայի հաշվիչ {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Ջերմաստիճան" },
+      "meter_reading": { "name": "Ցուցմունք" },
+      "battery":       { "name": "Մարտկոց" },
+      "rssi":          { "name": "Ազդանշան" },
+      "timestamp":     { "name": "Թարմացվել է" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "Կարգավորման գրառումը չունի Bluetooth հասցե (unique_id)։ Հեռացրեք գրառումը և նորից ավելացրեք հաշվիչը։"
+    }
+  }
+}

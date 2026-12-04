@@ -1,0 +1,44 @@
+{
+  "title": "Лічыльнікі Элехант",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Выбар лічыльніка",
+        "data": { "address": "Выберыце лічыльнік:" }
+      },
+      "bluetooth_confirm": {
+        "title": "Пацверджанне",
+        "description": "Пацвердзіце стварэнне запісу канфігурацыі прылады."
+      }
+    },
+    "abort": {
+      "not_supported": "Прылада не падтрымліваецца.",
+      "already_in_progress": "Майстар налады ўжо выконваецца.",
+      "already_configured": "Прылада ўжо наладжана.",
+      "no_devices_found": "Прылад для канфігурацыі не знойдзена."
+    }
+  },
+  "device": {
+    "meter":            { "name": "Лічыльнік {model}: {serial}" },
+    "gas_meter":        { "name": "Лічыльнік газу {model}: {serial}" },
+    "water_meter":      { "name": "Лічыльнік вады {model}: {serial}" },
+    "water_meter_hot":  { "name": "Лічыльнік гарачай вады {model}: {serial}" },
+    "water_meter_cold": { "name": "Лічыльнік халоднай вады {model}: {serial}" },
+    "electric_meter":   { "name": "Лічыльнік электраэнергіі {model}: {serial}" },
+    "heat_meter":       { "name": "Лічыльнік цеплаэнергіі {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Тэмпература" },
+      "meter_reading": { "name": "Паказанні" },
+      "battery":       { "name": "Батарэя" },
+      "rssi":          { "name": "Сігнал" },
+      "timestamp":     { "name": "Абноўлена" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "У запісу канфігурацыі адсутнічае Bluetooth-адрас (unique_id). Выдаліце запіс і дадайце лічыльнік нанова."
+    }
+  }
+}

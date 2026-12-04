@@ -1,0 +1,44 @@
+{
+  "title": "Elehant эсептегичтери",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Эсептегичти тандоо",
+        "data": { "address": "Эсептегичти тандаңыз:" }
+      },
+      "bluetooth_confirm": {
+        "title": "Ырастоо",
+        "description": "Түзмөктүн конфигурация жазуусун түзүүнү ырастаңыз."
+      }
+    },
+    "abort": {
+      "not_supported": "Түзмөк колдоого алынбайт.",
+      "already_in_progress": "Конфигурация устаты мурунтан эле аткарылууда.",
+      "already_configured": "Түзмөк мурунтан эле конфигурацияланган.",
+      "no_devices_found": "Конфигурациялоо үчүн түзмөктөр табылган жок."
+    }
+  },
+  "device": {
+    "meter":            { "name": "Эсептегич {model}: {serial}" },
+    "gas_meter":        { "name": "Газ эсептегичи {model}: {serial}" },
+    "water_meter":      { "name": "Суу эсептегичи {model}: {serial}" },
+    "water_meter_hot":  { "name": "Ысык суу эсептегичи {model}: {serial}" },
+    "water_meter_cold": { "name": "Муздак суу эсептегичи {model}: {serial}" },
+    "electric_meter":   { "name": "Электр энергиясы эсептегичи {model}: {serial}" },
+    "heat_meter":       { "name": "Жылуулук энергиясы эсептегичи {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Температура" },
+      "meter_reading": { "name": "Көрсөткүч" },
+      "battery":       { "name": "Батарея" },
+      "rssi":          { "name": "Сигнал" },
+      "timestamp":     { "name": "Жаңыланды" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "Конфигурация жазуусунда Bluetooth дареги (unique_id) жок. Жазууну жоюп, эсептегичти кайра кошуңуз."
+    }
+  }
+}

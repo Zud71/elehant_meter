@@ -4,9 +4,7 @@
     "step": {
       "user": {
         "title": "Выбор прибора учета",
-        "data": {
-          "address": "Выберите прибор учета:"
-        }
+        "data": { "address": "Выберите прибор учета:" }
       },
       "bluetooth_confirm": {
         "title": "Подтверждение",
@@ -18,6 +16,29 @@
       "already_in_progress": "Мастер настройки устройства уже выполняется.",
       "already_configured": "Устройство уже сконфигурировано.",
       "no_devices_found": "Устройств для конфигурирования не обнаружено."
+    }
+  },
+  "device": {
+    "meter":            { "name": "Счетчик {model}: {serial}" },
+    "gas_meter":        { "name": "Счетчик газа {model}: {serial}" },
+    "water_meter":      { "name": "Счетчик воды {model}: {serial}" },
+    "water_meter_hot":  { "name": "Счетчик горячей воды {model}: {serial}" },
+    "water_meter_cold": { "name": "Счетчик холодной воды {model}: {serial}" },
+    "electric_meter":   { "name": "Счетчик электричества {model}: {serial}" },
+    "heat_meter":       { "name": "Счетчик тепла {model}: {serial}" }
+  },
+  "entity": {
+    "sensor": {
+      "temperature":   { "name": "Температура" },
+      "meter_reading": { "name": "Показания" },
+      "battery":       { "name": "Батарея" },
+      "rssi":          { "name": "Сигнал" },
+      "timestamp":     { "name": "Обновлено" }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "У записи конфигурации отсутствует Bluetooth-адрес (unique_id). Удалите запись и добавьте счетчик заново."
     }
   }
 }
