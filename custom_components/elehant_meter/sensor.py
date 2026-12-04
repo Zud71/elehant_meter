@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import datetime
 import logging
+from homeassistant.util import dt as dt_util
 from typing import TYPE_CHECKING
 
 from homeassistant.components.bluetooth.passive_update_processor import (
@@ -223,6 +224,8 @@ async def async_setup_entry(
     )
 
 
+from homeassistant.util import dt as dt_util
+
 class ElehantBluetoothSensorEntity(
     PassiveBluetoothProcessorEntity[
         PassiveBluetoothDataProcessor[float | int | datetime | None, ElehantData]
@@ -242,7 +245,17 @@ class ElehantBluetoothSensorEntity(
     @property
     def native_value(self) -> float | int | datetime | None:
         """Return the native value."""
-        return self.processor.entity_data.get(self.entity_key)
+        value = self.processor.entity_data.get(self.entity_key)
+        
+        # Конвертация строки в datetime после восстановления из хранилища
+        if (
+            value is not None
+            and self.entity_description.device_class == SensorDeviceClass.TIMESTAMP
+            and isinstance(value, str)
+        ):
+            return dt_util.parse_datetime(value)
+        
+        return value
 
     @property
     def icon(self) -> str | None:
