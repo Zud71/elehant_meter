@@ -4,7 +4,9 @@
     "step": {
       "user": {
         "title": "Ընտրեք հաշվիչը",
-        "data": { "address": "Ընտրեք հաշվիչը՝" }
+        "data": {
+          "address": "Ընտրեք հաշվիչը՝"
+        }
       },
       "bluetooth_confirm": {
         "title": "Հաստատում",
@@ -19,21 +21,87 @@
     }
   },
   "device": {
-    "meter":            { "name": "Հաշվիչ {model}: {serial}" },
-    "gas_meter":        { "name": "Գազի հաշվիչ {model}: {serial}" },
-    "water_meter":      { "name": "Ջրի հաշվիչ {model}: {serial}" },
-    "water_meter_hot":  { "name": "Տաք ջրի հաշվիչ {model}: {serial}" },
-    "water_meter_cold": { "name": "Սառը ջրի հաշվիչ {model}: {serial}" },
-    "electric_meter":   { "name": "Էլեկտրաէներգիայի հաշվիչ {model}: {serial}" },
-    "heat_meter":       { "name": "Ջերմաէներգիայի հաշվիչ {model}: {serial}" }
+    "gas_meter": {
+      "name": "Գազի հաշվիչ {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Ջրի հաշվիչ {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Ջրի հաշվիչ {model}: {serial}, սակագին {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Էլեկտրաէներգիայի հաշվիչ {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Ջերմաէներգիայի հաշվիչ {model}: {serial}"
+    }
   },
   "entity": {
     "sensor": {
-      "temperature":   { "name": "Ջերմաստիճան" },
-      "meter_reading": { "name": "Ցուցմունք" },
-      "battery":       { "name": "Մարտկոց" },
-      "rssi":          { "name": "Ազդանշան" },
-      "timestamp":     { "name": "Թարմացվել է" }
+      "volume": {
+        "name": "Ցուցմունք"
+      },
+      "timestamp": {
+        "name": "Թարմացվել է"
+      },
+      "signal_strength": {
+        "name": "Ազդանշան"
+      },
+      "battery": {
+        "name": "Մարտկոց"
+      },
+      "coolant_volume": {
+        "name": "Ջերմակրի ծավալ"
+      },
+      "temperature_inlet": {
+        "name": "Մուտքի ջերմաստիճան"
+      },
+      "temperature_outlet": {
+        "name": "Ելքի ջերմաստիճան"
+      },
+      "neutral_current": {
+        "name": "Չեզոք հոսանք"
+      },
+      "differential_current": {
+        "name": "Դիֆերենցիալ հոսանք"
+      },
+      "voltage_phase": {
+        "name": "Փուլ {phase} լարում"
+      },
+      "current_phase": {
+        "name": "Փուլ {phase} հոսանք"
+      },
+      "voltage_line": {
+        "name": "Գծային լարում {phases}"
+      },
+      "energy_import": {
+        "name": "Էներգիա A+"
+      },
+      "energy_export": {
+        "name": "Էներգիա A−"
+      },
+      "reactive_energy_import": {
+        "name": "Ռեակտիվ էներգիա R+"
+      },
+      "reactive_energy_export": {
+        "name": "Ռեակտիվ էներգիա R−"
+      },
+      "volume_tariff": {
+        "name": "Ցուցմունք (սակագին {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Էներգիա A+ (սակագին {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Էներգիա A− (սակագին {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Ռեակտիվ էներգիա R+ (սակագին {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Ռեակտիվ էներգիա R− (սակագին {tariff})"
+      }
     }
   },
   "exceptions": {

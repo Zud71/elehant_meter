@@ -4,7 +4,9 @@
     "step": {
       "user": {
         "title": "Select meter",
-        "data": { "address": "Select meter:" }
+        "data": {
+          "address": "Select meter:"
+        }
       },
       "bluetooth_confirm": {
         "title": "Confirm",
@@ -19,21 +21,87 @@
     }
   },
   "device": {
-    "meter":            { "name": "Meter {model}: {serial}" },
-    "gas_meter":        { "name": "Gas meter {model}: {serial}" },
-    "water_meter":      { "name": "Water meter {model}: {serial}" },
-    "water_meter_hot":  { "name": "Hot water meter {model}: {serial}" },
-    "water_meter_cold": { "name": "Cold water meter {model}: {serial}" },
-    "electric_meter":   { "name": "Electricity meter {model}: {serial}" },
-    "heat_meter":       { "name": "Heat meter {model}: {serial}" }
+    "gas_meter": {
+      "name": "Gas meter {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Water meter {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Water meter {model}: {serial}, tariff {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Electricity meter {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Heat meter {model}: {serial}"
+    }
   },
   "entity": {
     "sensor": {
-      "temperature":   { "name": "Temperature" },
-      "meter_reading": { "name": "Reading" },
-      "battery":       { "name": "Battery" },
-      "rssi":          { "name": "Signal" },
-      "timestamp":     { "name": "Updated" }
+      "volume": {
+        "name": "Reading"
+      },
+      "timestamp": {
+        "name": "Updated"
+      },
+      "signal_strength": {
+        "name": "Signal"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "coolant_volume": {
+        "name": "Coolant volume"
+      },
+      "temperature_inlet": {
+        "name": "Inlet temperature"
+      },
+      "temperature_outlet": {
+        "name": "Outlet temperature"
+      },
+      "neutral_current": {
+        "name": "Neutral current"
+      },
+      "differential_current": {
+        "name": "Differential current"
+      },
+      "voltage_phase": {
+        "name": "Voltage phase {phase}"
+      },
+      "current_phase": {
+        "name": "Current phase {phase}"
+      },
+      "voltage_line": {
+        "name": "Line voltage {phases}"
+      },
+      "energy_import": {
+        "name": "Energy import"
+      },
+      "energy_export": {
+        "name": "Energy export"
+      },
+      "reactive_energy_import": {
+        "name": "Reactive energy import"
+      },
+      "reactive_energy_export": {
+        "name": "Reactive energy export"
+      },
+      "volume_tariff": {
+        "name": "Reading (tariff {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Energy import (tariff {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Energy export (tariff {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Reactive energy import (tariff {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Reactive energy export (tariff {tariff})"
+      }
     }
   },
   "exceptions": {

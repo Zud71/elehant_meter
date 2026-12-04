@@ -4,11 +4,13 @@
     "step": {
       "user": {
         "title": "Ҳисобкунакро интихоб кунед",
-        "data": { "address": "Ҳисобкунакро интихоб кунед:" }
+        "data": {
+          "address": "Ҳисобкунакро интихоб кунед:"
+        }
       },
       "bluetooth_confirm": {
         "title": "Тасдиқ",
-        "description": "Эҷоди сабти танзимоти дастгоҳро тасдиқ кунед."
+        "description": "Илова кардани дастгоҳ ба танзимотро тасдиқ кунед."
       }
     },
     "abort": {
@@ -19,21 +21,87 @@
     }
   },
   "device": {
-    "meter":            { "name": "Ҳисобкунак {model}: {serial}" },
-    "gas_meter":        { "name": "Ҳисобкунаки газ {model}: {serial}" },
-    "water_meter":      { "name": "Ҳисобкунаки об {model}: {serial}" },
-    "water_meter_hot":  { "name": "Ҳисобкунаки оби гарм {model}: {serial}" },
-    "water_meter_cold": { "name": "Ҳисобкунаки оби хунук {model}: {serial}" },
-    "electric_meter":   { "name": "Ҳисобкунаки нерӯи барқ {model}: {serial}" },
-    "heat_meter":       { "name": "Ҳисобкунаки нерӯи гармо {model}: {serial}" }
+    "gas_meter": {
+      "name": "Ҳисобкунаки газ {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Ҳисобкунаки об {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Ҳисобкунаки об {model}: {serial}, тариф {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Ҳисобкунаки нерӯи барқ {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Ҳисобкунаки нерӯи гармо {model}: {serial}"
+    }
   },
   "entity": {
     "sensor": {
-      "temperature":   { "name": "Ҳарорат" },
-      "meter_reading": { "name": "Нишондиҳанда" },
-      "battery":       { "name": "Батарея" },
-      "rssi":          { "name": "Сигнал" },
-      "timestamp":     { "name": "Навсозӣ шуд" }
+      "volume": {
+        "name": "Нишондиҳанда"
+      },
+      "timestamp": {
+        "name": "Навсозӣ шуд"
+      },
+      "signal_strength": {
+        "name": "Сигнал"
+      },
+      "battery": {
+        "name": "Батарея"
+      },
+      "coolant_volume": {
+        "name": "Ҳаҷми гармоинтиқолдиҳанда"
+      },
+      "temperature_inlet": {
+        "name": "Ҳарорати даромад"
+      },
+      "temperature_outlet": {
+        "name": "Ҳарорати баромад"
+      },
+      "neutral_current": {
+        "name": "Ҷараёни нейтрал"
+      },
+      "differential_current": {
+        "name": "Ҷараёни дифференсиалӣ"
+      },
+      "voltage_phase": {
+        "name": "Шиддати фазаи {phase}"
+      },
+      "current_phase": {
+        "name": "Ҷараёни фазаи {phase}"
+      },
+      "voltage_line": {
+        "name": "Шиддати хаттӣ {phases}"
+      },
+      "energy_import": {
+        "name": "Энергия A+"
+      },
+      "energy_export": {
+        "name": "Энергия A−"
+      },
+      "reactive_energy_import": {
+        "name": "Энергияи реактивӣ R+"
+      },
+      "reactive_energy_export": {
+        "name": "Энергияи реактивӣ R−"
+      },
+      "volume_tariff": {
+        "name": "Нишондиҳанда (тариф {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Энергия A+ (тариф {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Энергия A− (тариф {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Энергияи реактивӣ R+ (тариф {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Энергияи реактивӣ R− (тариф {tariff})"
+      }
     }
   },
   "exceptions": {

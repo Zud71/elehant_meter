@@ -1,0 +1,112 @@
+{
+  "title": "Elehant meters",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select meter",
+        "data": {
+          "address": "Select meter:"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Confirm",
+        "description": "Confirm adding the device to the configuration."
+      }
+    },
+    "abort": {
+      "not_supported": "Device is not supported.",
+      "already_in_progress": "Configuration flow is already in progress.",
+      "already_configured": "Device is already configured.",
+      "no_devices_found": "No devices found for configuration."
+    }
+  },
+  "device": {
+    "gas_meter": {
+      "name": "Gas meter {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Water meter {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Water meter {model}: {serial}, tariff {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Electricity meter {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Heat meter {model}: {serial}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "volume": {
+        "name": "Reading"
+      },
+      "timestamp": {
+        "name": "Updated"
+      },
+      "signal_strength": {
+        "name": "Signal"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "coolant_volume": {
+        "name": "Coolant volume"
+      },
+      "temperature_inlet": {
+        "name": "Inlet temperature"
+      },
+      "temperature_outlet": {
+        "name": "Outlet temperature"
+      },
+      "neutral_current": {
+        "name": "Neutral current"
+      },
+      "differential_current": {
+        "name": "Differential current"
+      },
+      "voltage_phase": {
+        "name": "Voltage phase {phase}"
+      },
+      "current_phase": {
+        "name": "Current phase {phase}"
+      },
+      "voltage_line": {
+        "name": "Line voltage {phases}"
+      },
+      "energy_import": {
+        "name": "Energy import"
+      },
+      "energy_export": {
+        "name": "Energy export"
+      },
+      "reactive_energy_import": {
+        "name": "Reactive energy import"
+      },
+      "reactive_energy_export": {
+        "name": "Reactive energy export"
+      },
+      "volume_tariff": {
+        "name": "Reading (tariff {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Energy import (tariff {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Energy export (tariff {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Reactive energy import (tariff {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Reactive energy export (tariff {tariff})"
+      }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "The config entry has no Bluetooth address (unique_id). Remove the entry and add the meter again."
+    }
+  }
+}

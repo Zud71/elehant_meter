@@ -4,11 +4,13 @@
     "step": {
       "user": {
         "title": "Эсептегичти тандоо",
-        "data": { "address": "Эсептегичти тандаңыз:" }
+        "data": {
+          "address": "Эсептегичти тандаңыз:"
+        }
       },
       "bluetooth_confirm": {
         "title": "Ырастоо",
-        "description": "Түзмөктүн конфигурация жазуусун түзүүнү ырастаңыз."
+        "description": "Түзмөктү конфигурацияга кошууну ырастаңыз."
       }
     },
     "abort": {
@@ -19,21 +21,87 @@
     }
   },
   "device": {
-    "meter":            { "name": "Эсептегич {model}: {serial}" },
-    "gas_meter":        { "name": "Газ эсептегичи {model}: {serial}" },
-    "water_meter":      { "name": "Суу эсептегичи {model}: {serial}" },
-    "water_meter_hot":  { "name": "Ысык суу эсептегичи {model}: {serial}" },
-    "water_meter_cold": { "name": "Муздак суу эсептегичи {model}: {serial}" },
-    "electric_meter":   { "name": "Электр энергиясы эсептегичи {model}: {serial}" },
-    "heat_meter":       { "name": "Жылуулук энергиясы эсептегичи {model}: {serial}" }
+    "gas_meter": {
+      "name": "Газ эсептегичи {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Суу эсептегичи {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Суу эсептегичи {model}: {serial}, тариф {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Электр энергиясы эсептегичи {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Жылуулук энергиясы эсептегичи {model}: {serial}"
+    }
   },
   "entity": {
     "sensor": {
-      "temperature":   { "name": "Температура" },
-      "meter_reading": { "name": "Көрсөткүч" },
-      "battery":       { "name": "Батарея" },
-      "rssi":          { "name": "Сигнал" },
-      "timestamp":     { "name": "Жаңыланды" }
+      "volume": {
+        "name": "Көрсөткүч"
+      },
+      "timestamp": {
+        "name": "Жаңыланды"
+      },
+      "signal_strength": {
+        "name": "Сигнал"
+      },
+      "battery": {
+        "name": "Батарея"
+      },
+      "coolant_volume": {
+        "name": "Жылу ташуучунун көлөмү"
+      },
+      "temperature_inlet": {
+        "name": "Кире бериштеги температура"
+      },
+      "temperature_outlet": {
+        "name": "Чыга бериштеги температура"
+      },
+      "neutral_current": {
+        "name": "Нейтрал тогу"
+      },
+      "differential_current": {
+        "name": "Дифференциалдык ток"
+      },
+      "voltage_phase": {
+        "name": "{phase} фазасынын чыңалуусу"
+      },
+      "current_phase": {
+        "name": "{phase} фазасынын тогу"
+      },
+      "voltage_line": {
+        "name": "Линиялык чыңалуу {phases}"
+      },
+      "energy_import": {
+        "name": "Энергия A+"
+      },
+      "energy_export": {
+        "name": "Энергия A−"
+      },
+      "reactive_energy_import": {
+        "name": "Реактивдүү энергия R+"
+      },
+      "reactive_energy_export": {
+        "name": "Реактивдүү энергия R−"
+      },
+      "volume_tariff": {
+        "name": "Көрсөткүч (тариф {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Энергия A+ (тариф {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Энергия A− (тариф {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Реактивдүү энергия R+ (тариф {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Реактивдүү энергия R− (тариф {tariff})"
+      }
     }
   },
   "exceptions": {

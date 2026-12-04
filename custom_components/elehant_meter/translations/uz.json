@@ -4,11 +4,13 @@
     "step": {
       "user": {
         "title": "Hisoblagichni tanlang",
-        "data": { "address": "Hisoblagichni tanlang:" }
+        "data": {
+          "address": "Hisoblagichni tanlang:"
+        }
       },
       "bluetooth_confirm": {
         "title": "Tasdiqlash",
-        "description": "Qurilmaning konfiguratsiya yozuvini yaratishni tasdiqlang."
+        "description": "Qurilmani konfiguratsiyaga qo'shishni tasdiqlang."
       }
     },
     "abort": {
@@ -19,21 +21,87 @@
     }
   },
   "device": {
-    "meter":            { "name": "Hisoblagich {model}: {serial}" },
-    "gas_meter":        { "name": "Gaz hisoblagichi {model}: {serial}" },
-    "water_meter":      { "name": "Suv hisoblagichi {model}: {serial}" },
-    "water_meter_hot":  { "name": "Issiq suv hisoblagichi {model}: {serial}" },
-    "water_meter_cold": { "name": "Sovuq suv hisoblagichi {model}: {serial}" },
-    "electric_meter":   { "name": "Elektr energiyasi hisoblagichi {model}: {serial}" },
-    "heat_meter":       { "name": "Issiqlik energiyasi hisoblagichi {model}: {serial}" }
+    "gas_meter": {
+      "name": "Gaz hisoblagichi {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Suv hisoblagichi {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Suv hisoblagichi {model}: {serial}, tarif {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Elektr energiyasi hisoblagichi {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Issiqlik energiyasi hisoblagichi {model}: {serial}"
+    }
   },
   "entity": {
     "sensor": {
-      "temperature":   { "name": "Harorat" },
-      "meter_reading": { "name": "Ko'rsatkich" },
-      "battery":       { "name": "Batareya" },
-      "rssi":          { "name": "Signal" },
-      "timestamp":     { "name": "Yangilangan" }
+      "volume": {
+        "name": "Ko'rsatkich"
+      },
+      "timestamp": {
+        "name": "Yangilangan"
+      },
+      "signal_strength": {
+        "name": "Signal"
+      },
+      "battery": {
+        "name": "Batareya"
+      },
+      "coolant_volume": {
+        "name": "Issiqlik tashuvchi hajmi"
+      },
+      "temperature_inlet": {
+        "name": "Kirish harorati"
+      },
+      "temperature_outlet": {
+        "name": "Chiqish harorati"
+      },
+      "neutral_current": {
+        "name": "Neytral toki"
+      },
+      "differential_current": {
+        "name": "Differensial tok"
+      },
+      "voltage_phase": {
+        "name": "{phase} faza kuchlanishi"
+      },
+      "current_phase": {
+        "name": "{phase} faza toki"
+      },
+      "voltage_line": {
+        "name": "Chiziqli kuchlanish {phases}"
+      },
+      "energy_import": {
+        "name": "Energiya A+"
+      },
+      "energy_export": {
+        "name": "Energiya A−"
+      },
+      "reactive_energy_import": {
+        "name": "Reaktiv energiya R+"
+      },
+      "reactive_energy_export": {
+        "name": "Reaktiv energiya R−"
+      },
+      "volume_tariff": {
+        "name": "Ko'rsatkich (tarif {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Energiya A+ (tarif {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Energiya A− (tarif {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Reaktiv energiya R+ (tarif {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Reaktiv energiya R− (tarif {tariff})"
+      }
     }
   },
   "exceptions": {
