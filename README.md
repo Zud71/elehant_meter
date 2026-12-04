@@ -71,7 +71,7 @@
 1. Скопируйте папку `elehant_meter` в директорию `custom_components` в корне конфигурации Home Assistant.
 2. Перезапустите Home Assistant.
 
-### Через Marketplace (HA 2026.11+)
+### Через Marketplace (HACS) (HA 2026.11+)
 [![Открыть в HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Zud71&repository=elehant_meter&category=integration)
 
 1. Откройте **Marketplace → Интеграции**.
@@ -98,6 +98,9 @@
 ---
 
 ## 📝 История изменений
+### v0.3.0
+- Подготовка для публикации в Marketplace (HACS)
+- **!Изменен домен, интеграцию надо удалить и поставить заново**
 
 ### v0.2.0
 
