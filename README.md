@@ -72,7 +72,7 @@
 2. Перезапустите Home Assistant.
 
 ### Через HACS
-
+[![Открыть в HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Zud71&repository=elehant_meter&category=integration)
 1. Откройте **HACS → Интеграции**.
 2. Нажмите `⋮` (три точки в правом верхнем углу) → **Пользовательские репозитории**.
 3. Введите:
@@ -81,7 +81,7 @@
 4. Нажмите **Добавить** и дождитесь появления `elehant_meter` в списке.
 5. Откройте `elehant_meter` → **Установить**.
 
-### Через Marketplace (приложения)
+### Через Пприложения
 
 1. Перейдите в **Настройки → Приложения**.
 2. Нажмите **Установить приложение**.
