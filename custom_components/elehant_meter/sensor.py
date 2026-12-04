@@ -223,9 +223,6 @@ async def async_setup_entry(
         coordinator.async_register_processor(processor, ElehantSensorEntityDescription)
     )
 
-
-from homeassistant.util import dt as dt_util
-
 class ElehantBluetoothSensorEntity(
     PassiveBluetoothProcessorEntity[
         PassiveBluetoothDataProcessor[float | int | datetime | None, ElehantData]
