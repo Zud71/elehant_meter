@@ -1,6 +1,6 @@
 {
   "name": "Elehant.Meter",
   "render_readme": true,
-  "country": ["RU"],
+  "country": ["RU", "BY", "KZ"],
   "homeassistant": "2026.12.0"
 }
