@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from bleak.backends.device import BLEDevice
     from bleak.backends.scanner import AdvertisementData
 
-DOMAIN = "elehant"
+DOMAIN = "elehant_meter"
 _LOGGER = logging.getLogger(__name__)
 
 # Manufacturer id (0xFFFF)
