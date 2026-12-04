@@ -1,4 +1,4 @@
-# elehant_meter
+# Elehant meter для Home Assistant
 
 [![GitHub release](https://img.shields.io/github/v/release/Zud71/elehant_meter?style=flat-square)](https://github.com/Zud71/elehant_meter/releases)
 [![GitHub stars](https://img.shields.io/github/stars/Zud71/elehant_meter?style=flat-square)](https://github.com/Zud71/elehant_meter/stargazers)
