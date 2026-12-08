@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "sensor": {
+      "battery": {
+        "default": "mdi:battery",
+        "range": {
+          "0": "mdi:battery-low",
+          "60": "mdi:battery-medium",
+          "90": "mdi:battery-high"
+        }
+      },
+      "signal_strength": {
+        "default": "mdi:signal-cellular-1",
+        "range": {
+          "-127": "mdi:signal-cellular-1",
+          "-85": "mdi:signal-cellular-2",
+          "-60": "mdi:signal-cellular-3"
+        }
+      },
+      "timestamp": {
+        "default": "mdi:invoice-clock-outline"
+      }
+    }
+  }
+}

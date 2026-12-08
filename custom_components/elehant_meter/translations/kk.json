@@ -1,0 +1,112 @@
+{
+  "title": "Elehant есептегіштері",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Есептегішті таңдау",
+        "data": {
+          "address": "Есептегішті таңдаңыз:"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Растау",
+        "description": "Құрылғыны конфигурацияға қосуды растаңыз."
+      }
+    },
+    "abort": {
+      "not_supported": "Құрылғыға қолдау көрсетілмейді.",
+      "already_in_progress": "Конфигурация шебері әлдеқашан орындалуда.",
+      "already_configured": "Құрылғы әлдеқашан конфигурацияланған.",
+      "no_devices_found": "Конфигурациялау үшін құрылғылар табылмады."
+    }
+  },
+  "device": {
+    "gas_meter": {
+      "name": "Газ есептегіші {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Су есептегіші {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Су есептегіші {model}: {serial}, тариф {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Электр энергиясы есептегіші {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Жылу энергиясы есептегіші {model}: {serial}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "volume": {
+        "name": "Көрсеткіш"
+      },
+      "timestamp": {
+        "name": "Жаңартылды"
+      },
+      "signal_strength": {
+        "name": "Сигнал"
+      },
+      "battery": {
+        "name": "Батарея"
+      },
+      "coolant_volume": {
+        "name": "Жылу тасымалдағыш көлемі"
+      },
+      "temperature_inlet": {
+        "name": "Кіріс температурасы"
+      },
+      "temperature_outlet": {
+        "name": "Шығыс температурасы"
+      },
+      "neutral_current": {
+        "name": "Нейтрал тогы"
+      },
+      "differential_current": {
+        "name": "Дифференциал ток"
+      },
+      "voltage_phase": {
+        "name": "{phase} фазасының кернеуі"
+      },
+      "current_phase": {
+        "name": "{phase} фазасының тогы"
+      },
+      "voltage_line": {
+        "name": "Желілік кернеу {phases}"
+      },
+      "energy_import": {
+        "name": "Энергия A+"
+      },
+      "energy_export": {
+        "name": "Энергия A−"
+      },
+      "reactive_energy_import": {
+        "name": "Реактивті энергия R+"
+      },
+      "reactive_energy_export": {
+        "name": "Реактивті энергия R−"
+      },
+      "volume_tariff": {
+        "name": "Көрсеткіш (тариф {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Энергия A+ (тариф {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Энергия A− (тариф {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Реактивті энергия R+ (тариф {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Реактивті энергия R− (тариф {tariff})"
+      }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "Конфигурация жазбасында Bluetooth мекенжайы (unique_id) жоқ. Жазбаны жойып, есептегішті қайта қосыңыз."
+    }
+  }
+}

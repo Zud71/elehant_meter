@@ -1,0 +1,112 @@
+{
+  "title": "Лічыльнікі Элехант",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Выбар лічыльніка",
+        "data": {
+          "address": "Выберыце лічыльнік:"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Пацверджанне",
+        "description": "Пацвердзіце даданне прылады ў канфігурацыю."
+      }
+    },
+    "abort": {
+      "not_supported": "Прылада не падтрымліваецца.",
+      "already_in_progress": "Майстар налады ўжо выконваецца.",
+      "already_configured": "Прылада ўжо наладжана.",
+      "no_devices_found": "Прылад для налады не знойдзена."
+    }
+  },
+  "device": {
+    "gas_meter": {
+      "name": "Лічыльнік газу {model}: {serial}"
+    },
+    "water_meter": {
+      "name": "Лічыльнік вады {model}: {serial}"
+    },
+    "water_meter_tariff": {
+      "name": "Лічыльнік вады {model}: {serial}, тарыф {tariff}"
+    },
+    "electricity_meter": {
+      "name": "Лічыльнік электраэнергіі {model}: {serial}"
+    },
+    "heat_meter": {
+      "name": "Лічыльнік цеплаэнергіі {model}: {serial}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "volume": {
+        "name": "Паказанні"
+      },
+      "timestamp": {
+        "name": "Абноўлена"
+      },
+      "signal_strength": {
+        "name": "Сігнал"
+      },
+      "battery": {
+        "name": "Батарэя"
+      },
+      "coolant_volume": {
+        "name": "Аб'ём цепланосьбіта"
+      },
+      "temperature_inlet": {
+        "name": "Тэмпература на ўваходзе"
+      },
+      "temperature_outlet": {
+        "name": "Тэмпература на выхадзе"
+      },
+      "neutral_current": {
+        "name": "Ток нейтралі"
+      },
+      "differential_current": {
+        "name": "Дыферэнцыяльны ток"
+      },
+      "voltage_phase": {
+        "name": "Напружанне фазы {phase}"
+      },
+      "current_phase": {
+        "name": "Ток фазы {phase}"
+      },
+      "voltage_line": {
+        "name": "Лінейнае напружанне {phases}"
+      },
+      "energy_import": {
+        "name": "Энергія A+"
+      },
+      "energy_export": {
+        "name": "Энергія A−"
+      },
+      "reactive_energy_import": {
+        "name": "Рэактыўная энергія R+"
+      },
+      "reactive_energy_export": {
+        "name": "Рэактыўная энергія R−"
+      },
+      "volume_tariff": {
+        "name": "Паказанні (тарыф {tariff})"
+      },
+      "energy_import_tariff": {
+        "name": "Энергія A+ (тарыф {tariff})"
+      },
+      "energy_export_tariff": {
+        "name": "Энергія A− (тарыф {tariff})"
+      },
+      "reactive_energy_import_tariff": {
+        "name": "Рэактыўная энергія R+ (тарыф {tariff})"
+      },
+      "reactive_energy_export_tariff": {
+        "name": "Рэактыўная энергія R− (тарыф {tariff})"
+      }
+    }
+  },
+  "exceptions": {
+    "missing_unique_id": {
+      "message": "У запісу канфігурацыі няма Bluetooth-адраса (unique_id). Выдаліце запіс і дадайце лічыльнік нанова."
+    }
+  }
+}
